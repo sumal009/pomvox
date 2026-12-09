@@ -28,3 +28,6 @@ On the 28 cases it lets 22 through and stops 6: "their" changed to "there"; "I h
 
 ## Phone compatibility, 9 Dec 2026
 PocketPal on Android (OnePlus 13) failed to load the GGUF made with current llama.cpp: from b11886 the converter fuses Qwen3.5 tensors (`attn_qkv_gate`, `ssm_beta_alpha`) and adds keys that older engines do not know. Converting with llama.cpp b8200 (4 Mar 2026), from a config declaring `Qwen3_5ForConditionalGeneration`, gives the same tensor names and keys as a known-good public Qwen3.5-2B GGUF (`gguf_meta.py` compares them). Same score: 23/28, zero GATE failures.
+
+## First phone run and a guard fix, 9 Dec 2026
+OnePlus 13 (CPH2649), PocketPal, `coach-cleanup-q4-mar26.gguf`: 33.9 tokens/s, first token after 2.0 s. Test sentence "um so i think the the client is uh maybe ready to take the CMO role wait no the COO role by march i hope" gave "I think the the client is maybe ready to take the COO role by March." It kept "I think" and "maybe" and resolved the correction, but dropped "I hope". The guard first passed it, because any correction excused every dropped word. Fixed: only words in the few before a correction marker are excused. Now the phone output is blocked, the right output passes, all four GATE cases still pass, and 21/28 of the CPU outputs are verbatim-safe.

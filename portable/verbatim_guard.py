@@ -54,7 +54,7 @@ def check(raw: str, cleaned: str, max_dropped: int = 0):
     has_correction = bool(CORRECTION.search(raw))
     content = [w for w in r if w not in FILLERS]
     list_made = bool(re.search(r"^\s*(?:- |\d+\. )", cleaned, re.M))
-    dropped = []
+    dropped_at = []
     for i, w in enumerate(r):
         if i in kept_set or w in FILLERS or w in JOINERS:
             continue
@@ -71,11 +71,21 @@ def check(raw: str, cleaned: str, max_dropped: int = 0):
         # A list the speaker asked for replaces its spoken cue and counters.
         if list_made and (w in LIST_CUES or w in COUNTERS):
             continue
-        dropped.append(w)
+        dropped_at.append((i, w))
     del content
-    # A self-correction legitimately removes the superseded words; we still
-    # report them, but they do not fail the check.
-    fail_dropped = [] if has_correction else dropped
+    # A self-correction legitimately removes the superseded words, which come
+    # just BEFORE the correction marker ("the CMO role wait no the COO role").
+    # Only those are excused; a word dropped after the correction, or far
+    # before it, still fails ("... by March I hope" losing "hope").
+    marker_pos = [i for i, w in enumerate(r) if w in ("wait", "mean", "scratch", "actually", "rather")]
+    marker_pos += [i for i in range(len(r) - 1) if r[i] == "no" and r[i + 1] == "no"]
+    marker_pos += [i for i, w in enumerate(r) if w == "no" and i > 0 and r[i - 1] == "wait"]
+
+    def superseded(i: int) -> bool:
+        return any(0 < m - i <= 8 for m in marker_pos)
+
+    fail_dropped = [w for i, w in dropped_at if not superseded(i)]
+    dropped = [w for _, w in dropped_at]
     ok = not inserted and len(fail_dropped) <= max_dropped
     return ok, {"inserted": inserted, "dropped": dropped, "correction": has_correction}
 
