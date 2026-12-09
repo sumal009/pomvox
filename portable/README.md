@@ -20,3 +20,8 @@ Goal: run the SimpleWords cleanup model off Apple hardware, first on CPU, then o
 Time Q4_K_M on a mid-range Android phone.
 
 Code is MIT as upstream; the model weights are Apache-2.0.
+
+## Verbatim guard (coaching), 9 Dec 2026
+`verbatim_guard.py` adds a stricter check on top of upstream's guard, because coaching notes must keep the speaker's words. The model may only remove fillers, stutters, restarts and a superseded clause, and change punctuation and capitals. Any inserted or changed word, or any dropped meaningful word, sends the raw transcript instead. The raw transcript is always stored as the record.
+
+On the 28 cases it lets 22 through and stops 6: "their" changed to "there"; "I hope so" (added word); "I hope" dropped; "maybe" dropped; "I think" dropped; "the thing is" dropped; and a list heading reworded. Upstream's guard accepted all six. Results: `verbatim-guard-results-2026-12-09.txt`.

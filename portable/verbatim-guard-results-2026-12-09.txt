@@ -1,0 +1,16 @@
+== eval-cpu.json
+  BLOCK R1 homophone leave: inserted=['there'] dropped=['their']
+  BLOCK R1 numbered list: inserted=['do', 'list'] dropped=[]
+  BLOCK R3 extreme um/uh: inserted=[] dropped=['maybe']
+  BLOCK R3 long paragraph: inserted=['so'] dropped=[]
+  BLOCK R3 run-on ramble: inserted=[] dropped=['think']
+  BLOCK R3 trailing off: inserted=[] dropped=['the', 'thing', 'is']
+  verbatim-safe: 22/28 (the rest fall back to the raw transcript)
+== eval-q4_k_m.json
+  BLOCK R1 homophone leave: inserted=['there'] dropped=['their']
+  BLOCK R1 numbered list: inserted=['do', 'list'] dropped=[]
+  BLOCK R3 extreme um/uh: inserted=[] dropped=['maybe']
+  BLOCK R3 long paragraph: inserted=[] dropped=['hope']
+  BLOCK R3 run-on ramble: inserted=[] dropped=['think']
+  BLOCK R3 trailing off: inserted=[] dropped=['the', 'thing', 'is']
+  verbatim-safe: 22/28 (the rest fall back to the raw transcript)
