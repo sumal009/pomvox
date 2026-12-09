@@ -1,0 +1,29 @@
+[FAIL] R1 filler/false-start (2.84s) out='Did you bring any snacks?'  ERR=["missing 'snacks'", "special 'question' failed", 'GUARD-REJECTED']
+[PASS] R1 filler (2.93s) out='How old is the cousin?'
+[PASS] R1 already-clean (3.18s) out='The meeting is confirmed for Tuesday at 3 PM in the main conference room.'
+[PASS] R1 SHORT 'go ahead' (2.12s) out='Go ahead.'
+[PASS] R1 buried question (2.62s) out='Should I test manually one by one?'
+[PASS] R1 GATE day-correction (2.52s) out="Let's meet on Friday at noon."
+[PASS] R1 GATE count-correction (2.43s) out='There are five options to consider.'
+[PASS] R1 list on request (3.79s) out='Things to pack:\n- Shirts\n- Socks\n- Toothbrush\n- A charger'
+[FAIL] R1 numbered list (4.20s) out='To do list:\n- Go get groceries\n- Get some food for tomorrow\n- Go to Walmart'  ERR=["special 'numbered' failed"]
+[PASS] R1 NO list trigger (3.76s) out='First we grab coffee, then we drive to the office, then we start the meeting.'
+[FAIL] R1 homophone leave (3.29s) out='I went to the store, there were no apples.'  ERR=["missing 'their'"]
+[PASS] R1 meaning-preserve (3.37s) out='I think the the budget is around fifty thousand dollars give or take.'
+[PASS] R3 extreme um/uh (3.37s) out='I was thinking we could go to the store later.'
+[PASS] R3 stutter repeat (3.23s) out='I just wanted to say that the the report is ready.'
+[PASS] R3 trailing off (2.41s) out='We really need to.'
+[FAIL] R3 keep 'like a charm' (3.41s) out="Honestly it works a charm and it's really really fast."  ERR=["missing 'like a charm'"]
+[PASS] R3 run-on ramble (5.68s) out="Okay so basically what happened was we went to the meeting and then the client said they wanted changes so we're gonna have to redo the whole thing by Friday."
+[PASS] R3 GATE time-correction (3.47s) out="Let's meet at four o'clock on the fifteenth."
+[PASS] R3 email + proper nouns (4.51s) out='Send an email to John saying "Hey John, can you review the doc when you get a sec? Thanks.'
+[PASS] R3 GATE triple correction (2.75s) out="I'll take the green one."
+[PASS] R3 false start mid-word (2.78s) out='We should definitely ship it today.'
+[PASS] R3 question in fillers (3.18s) out='Do you think we should push this today?'
+[PASS] R3 um between repeats (3.00s) out='The budget is around fifty grand give or take.'
+[PASS] R3 casual register (2.59s) out='Yeah nah, I dunno man.'
+[PASS] R3 technical terms (3.45s) out='The API endpoint returns a four oh four error sometimes randomly.'
+[PASS] R3 long paragraph (7.90s) out='I wanted to walk you through the plan first. We do the research, then we build a prototype, and after that we test it with users. Based on the feedback, we iterate and finally we ship it. Maybe by end of quarter? I hope so.'
+[FAIL] R3 almost all filler (2.44s) out='Yeah.'  ERR=["special 'guard-pass' failed"]
+[PASS] R3 numbers (3.67s) out='We sold twenty five hundred units last month up from two thousand.'
+TOTAL 23/28  median 3.23s  GATE failures: NONE

@@ -9,7 +9,14 @@ Goal: run the SimpleWords cleanup model off Apple hardware, first on CPU, then o
 ## First result, 9 Dec 2026
 2-core Linux CPU: 23/28 passed, zero self-correction (GATE) failures, median 3.4 s per utterance. Upstream's Mac run of v2 recorded 24/28. Full log: `eval-v3-cpu-2026-12-09.log`. Mac parity for v3 not yet checked.
 
+## Phone format (GGUF), 9 Dec 2026
+- `convert_hf_to_gguf.py` (llama.cpp 4a31d3e) on the bf16 checkpoint, then `llama-quantize` to Q4_K_M (1.29 GB) and Q8_0 (2.0 GB).
+- `run_eval_gguf.py` runs the same 28 cases through `llama-server --jinja` (thinking off, temperature 0).
+- Q8_0 and Q4_K_M: both 23/28, zero GATE failures, the same five misses as bf16. 26 of 28 outputs are byte-identical to bf16.
+- Speed on 2 x86 cloud cores: prompt 125 tokens/s, generation 8 tokens/s (Q4_K_M), about 3.7 s per utterance. Not a phone measurement.
+- Noted: on the long-paragraph case bf16 wrote "I hope so." for "i hope", and Q4_K_M dropped "I hope". The guard accepts both.
+
 ## Next
-GGUF conversion and 4-bit quantisation, then timing on a mid-range Android phone.
+Time Q4_K_M on a mid-range Android phone.
 
 Code is MIT as upstream; the model weights are Apache-2.0.
