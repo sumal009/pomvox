@@ -25,3 +25,6 @@ Code is MIT as upstream; the model weights are Apache-2.0.
 `verbatim_guard.py` adds a stricter check on top of upstream's guard, because coaching notes must keep the speaker's words. The model may only remove fillers, stutters, restarts and a superseded clause, and change punctuation and capitals. Any inserted or changed word, or any dropped meaningful word, sends the raw transcript instead. The raw transcript is always stored as the record.
 
 On the 28 cases it lets 22 through and stops 6: "their" changed to "there"; "I hope so" (added word); "I hope" dropped; "maybe" dropped; "I think" dropped; "the thing is" dropped; and a list heading reworded. Upstream's guard accepted all six. Results: `verbatim-guard-results-2026-12-09.txt`.
+
+## Phone compatibility, 9 Dec 2026
+PocketPal on Android (OnePlus 13) failed to load the GGUF made with current llama.cpp: from b11886 the converter fuses Qwen3.5 tensors (`attn_qkv_gate`, `ssm_beta_alpha`) and adds keys that older engines do not know. Converting with llama.cpp b8200 (4 Mar 2026), from a config declaring `Qwen3_5ForConditionalGeneration`, gives the same tensor names and keys as a known-good public Qwen3.5-2B GGUF (`gguf_meta.py` compares them). Same score: 23/28, zero GATE failures.
