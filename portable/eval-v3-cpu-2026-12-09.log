@@ -1,0 +1,100 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 4509.96it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+loaded in 0.2s
+[FAIL] R1 filler/false-start (3.9s)
+  raw: 'Did you bring any snacks? Uh, wait no, did you maybe bring some snacks, like, uh, you know, snacks?'
+  out: 'Did you bring any snacks?'
+  ERR: missing 'snacks'
+  ERR: special check 'question' failed
+  ERR: GUARD-REJECTED (raw pastes)
+[PASS] R1 filler (2.0s)
+  raw: 'How old, um, how old is the cousin like I mean?'
+  out: 'How old is the cousin?'
+[PASS] R1 already-clean (3.7s)
+  raw: 'The meeting is confirmed for Tuesday at 3 PM in the main conference room.'
+  out: 'The meeting is confirmed for Tuesday at 3 PM in the main conference room.'
+[PASS] R1 SHORT 'go ahead' (1.5s)
+  raw: 'go ahead'
+  out: 'Go ahead.'
+[PASS] R1 buried question (2.4s)
+  raw: 'um should I test manually one by one'
+  out: 'Should I test manually one by one?'
+[PASS] R1 GATE day-correction (2.5s)
+  raw: "let's meet on tuesday wait no friday at noon"
+  out: "Let's meet on Friday at noon."
+[PASS] R1 GATE count-correction (2.5s)
+  raw: 'So there are four options wait no five options to consider'
+  out: 'There are five options to consider.'
+[PASS] R1 list on request (6.1s)
+  raw: "let's make a list of things to pack shirts socks toothbrush and a charger"
+  out: 'Things to pack:\n- Shirts\n- Socks\n- Toothbrush\n- A charger'
+[FAIL] R1 numbered list (6.4s)
+  raw: "here's a list of to dos one go get groceries two get some food for tomorrow and three go to walmart"
+  out: 'To do list:\n- Go get groceries\n- Get some food for tomorrow\n- Go to Walmart'
+  ERR: special check 'numbered' failed
+[PASS] R1 NO list trigger (5.6s)
+  raw: 'so first we grab coffee then we drive to the office then we start the meeting'
+  out: 'First we grab coffee, then we drive to the office, then we start the meeting.'
+[FAIL] R1 homophone leave (4.0s)
+  raw: 'i went to the store their were no apples'
+  out: 'I went to the store, there were no apples.'
+  ERR: missing 'their'
+[PASS] R1 meaning-preserve (4.6s)
+  raw: 'yeah um i think the the budget is like around fifty thousand dollars give or take'
+  out: 'I think the the budget is around fifty thousand dollars give or take.'
+[PASS] R3 extreme um/uh (3.7s)
+  raw: 'um so uh yeah um i was thinking uh maybe we could um you know like go to the uh the store later'
+  out: 'I was thinking we could go to the store later.'
+[PASS] R3 stutter repeat (2.9s)
+  raw: 'i i i just wanted to to say that that the the report is is ready'
+  out: 'I just wanted to say that the the report is ready.'
+[PASS] R3 trailing off (2.0s)
+  raw: 'so the thing is that we um we really need to uh yeah'
+  out: 'We really need to.'
+[FAIL] R3 keep 'like a charm' (3.6s)
+  raw: "honestly it works like a charm and it's like really really fast"
+  out: "Honestly it works a charm and it's really really fast."
+  ERR: missing 'like a charm'
+[PASS] R3 run-on ramble (7.7s)
+  raw: "okay so basically what happened was we went to the meeting and then uh the client said they wanted changes and um so we're gonna have to redo the whole thing by friday i think"
+  out: "Okay so basically what happened was we went to the meeting and then the client said they wanted changes so we're gonna have to redo the whole thing by Friday."
+[PASS] R3 GATE time-correction (3.4s)
+  raw: "let's meet at uh three thirty no wait four o'clock on the fifteenth"
+  out: "Let's meet at four o'clock on the fifteenth."
+[PASS] R3 email + proper nouns (5.4s)
+  raw: 'send an email to john saying uh hey john can you review the doc when you get a sec thanks'
+  out: 'Send an email to John saying "Hey John, can you review the doc when you get a sec? Thanks.'
+[PASS] R3 GATE triple correction (2.9s)
+  raw: "i'll take the red one no the blue one actually the green one"
+  out: "I'll take the green one."
+[PASS] R3 false start mid-word (2.6s)
+  raw: 'we should def we should definitely ship it today'
+  out: 'We should definitely ship it today.'
+[PASS] R3 question in fillers (2.9s)
+  raw: 'um so like do you think we should uh you know push this today or maybe wait'
+  out: 'Do you think we should push this today?'
+[PASS] R3 um between repeats (2.9s)
+  raw: 'the budget is um the budget is around um fifty grand give or take'
+  out: 'The budget is around fifty grand, give or take.'
+[PASS] R3 casual register (3.0s)
+  raw: "yeah nah i dunno man it's like whatever honestly"
+  out: "Nah i dunno man it's like whatever honestly."
+[PASS] R3 technical terms (3.0s)
+  raw: 'so the uh the api endpoint returns a four oh four error like sometimes randomly'
+  out: 'The API endpoint returns a four oh four error sometimes randomly.'
+[PASS] R3 long paragraph (10.1s)
+  raw: 'so um i wanted to walk you through the plan uh first we do the research then um we build a prototype and uh after that you know we test it with users and then um based on the feedback we iterate and uh finally we ship it maybe by end of quarter i hope'
+  out: 'I wanted to walk you through the plan first. We do the research, then we build a prototype, and after that we test it with users. Based on the feedback, we iterate and finally we ship it. Maybe by end of quarter? I hope so.'
+[FAIL] R3 almost all filler (1.3s)
+  raw: 'um uh so yeah like you know'
+  out: 'Yeah.'
+  ERR: special check 'guard-pass' failed
+[PASS] R3 numbers (3.7s)
+  raw: 'we sold uh like twenty five hundred units last month up from um two thousand'
+  out: 'We sold twenty five hundred units last month up from two thousand.'
+============================================================
+TOTAL 23/28   median 3.4s per utterance (CPU)
+GATE failures: NONE
