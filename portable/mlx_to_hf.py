@@ -6,6 +6,8 @@ Reverses what mlx-lm's qwen3_5 sanitize() does on load:
   - conv1d weight [out, k, in] -> [out, in, k]
   - zero-centred RMSNorm weights were stored +1.0 -> subtract 1.0
 
+Writes sharded output so peak memory stays near one shard.
+
 Usage: python -I mlx_to_hf.py SRC_DIR DST_DIR
 """
 import json
@@ -17,6 +19,8 @@ import numpy as np
 import torch
 from safetensors import safe_open
 from safetensors.torch import save_file
+
+SHARD_BYTES = 700 * 1024 * 1024  # keep peak memory low (3 GB machines)
 
 NORM_SUFFIXES = (
     ".input_layernorm.weight",
@@ -54,6 +58,19 @@ def main(src: Path, dst: Path) -> None:
     cfg = json.loads((src / "config.json").read_text())
     qcfg = cfg.get("quantization", {"bits": 8, "group_size": 64})
     out = {}
+    shards, size, weight_map = [], 0, {}
+
+    def flush():
+        nonlocal out, size
+        if not out:
+            return
+        name = f"model-{len(shards) + 1:05d}.safetensors"
+        save_file(out, str(dst / name), metadata={"format": "pt"})
+        for k in out:
+            weight_map[k] = name
+        shards.append(name)
+        out, size = {}, 0
+
     with safe_open(str(src / "model.safetensors"), "pt") as f, \
             safe_open(str(src / "model.safetensors"), "np") as fnp:
         keys = list(f.keys())
@@ -76,7 +93,12 @@ def main(src: Path, dst: Path) -> None:
                 if w.dtype != torch.float32:
                     w = w.to(torch.bfloat16)
             out[name] = w
-    save_file(out, str(dst / "model.safetensors"), metadata={"format": "pt"})
+            size += w.numel() * w.element_size()
+            if size >= SHARD_BYTES:
+                flush()
+    flush()
+    (dst / "model.safetensors.index.json").write_text(json.dumps(
+        {"metadata": {}, "weight_map": weight_map}, indent=2))
     text = dict(cfg["text_config"])
     text["architectures"] = ["Qwen3_5ForCausalLM"]
     text["tie_word_embeddings"] = True
@@ -84,7 +106,7 @@ def main(src: Path, dst: Path) -> None:
     for name in ("tokenizer.json", "tokenizer_config.json", "chat_template.jinja", "system_v2.txt"):
         if (src / name).exists():
             shutil.copy(src / name, dst / name)
-    print(f"wrote {len(out)} tensors to {dst}")
+    print(f"wrote {len(weight_map)} tensors in {len(shards)} shards to {dst}")
 
 
 if __name__ == "__main__":
