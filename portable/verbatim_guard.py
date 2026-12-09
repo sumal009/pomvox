@@ -77,7 +77,11 @@ def check(raw: str, cleaned: str, max_dropped: int = 0):
     # just BEFORE the correction marker ("the CMO role wait no the COO role").
     # Only those are excused; a word dropped after the correction, or far
     # before it, still fails ("... by March I hope" losing "hope").
-    marker_pos = [i for i, w in enumerate(r) if w in ("wait", "mean", "scratch", "actually", "rather")]
+    # "wait" counts only as "wait no" / "wait wait": "push it today or maybe
+    # wait" uses it as a verb, and must not excuse dropping "maybe".
+    marker_pos = [i for i, w in enumerate(r) if w in ("mean", "scratch", "actually", "rather")]
+    marker_pos += [i for i in range(len(r) - 1) if r[i] == "wait" and r[i + 1] in ("no", "wait")]
+    marker_pos += [i for i in range(len(r) - 1) if r[i] == "no" and r[i + 1] == "wait"]
     marker_pos += [i for i in range(len(r) - 1) if r[i] == "no" and r[i + 1] == "no"]
     marker_pos += [i for i, w in enumerate(r) if w == "no" and i > 0 and r[i - 1] == "wait"]
 
